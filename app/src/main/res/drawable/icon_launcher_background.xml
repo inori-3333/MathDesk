@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape><solid android:color="#0345F5" /></shape></item>
+    <item>
+        <inset android:inset="16.6667%">
+            <bitmap android:src="@drawable/icon_blue_fold" android:gravity="fill" android:filter="true" />
+        </inset>
+    </item>
+</layer-list>

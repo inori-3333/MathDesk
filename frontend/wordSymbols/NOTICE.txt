@@ -1,0 +1,7 @@
+OpenSymbol font (unmodified; LibreOffice 26.2 distribution), and MT Extra mapping data adapted from LibreOffice unotools/source/misc/fontcvt.cxx.
+Source: https://github.com/LibreOffice/core/blob/master/extras/source/truetype/symbol/OpenSymbol.sfd
+Mapping: https://github.com/LibreOffice/core/blob/master/unotools/source/misc/fontcvt.cxx
+LibreOffice components are available under MPL 2.0; see LIBREOFFICE-LICENSE.txt. The mapping source also carries Apache 2.0 notices. Corresponding source is available at the links above.
+Adobe Symbol mapping is from Unicode Consortium; see ADOBE-SYMBOL-NOTICE.txt for complete attribution and permission.
+
+The varsubsetneqq outline is from MathJax 3.2.2, js/output/svg/fonts/tex/tex-variant.js (U+2ACB variant), Apache License 2.0. Its Euclid Math Two DE mapping is verified against MTCode EA46 in the original embedded MTEF equation.

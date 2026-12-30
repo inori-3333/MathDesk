@@ -1,0 +1,37 @@
+plugins { id 'com.android.application' }
+
+def releaseKeystore = rootProject.file('signing/mathdesk-release.p12')
+def releasePasswordFile = rootProject.file('signing/password.txt')
+def hasReleaseSigning = releaseKeystore.isFile() && releasePasswordFile.isFile()
+android {
+    namespace 'cn.mathdesk'
+    compileSdk 35
+    defaultConfig { applicationId 'cn.mathdesk'; minSdk 26; targetSdk 35; versionCode 269; versionName '1.2.264' }
+    if (hasReleaseSigning) {
+        signingConfigs {
+            release {
+                storeFile releaseKeystore
+                storePassword releasePasswordFile.text.trim()
+                keyAlias 'mathdesk'
+                keyPassword releasePasswordFile.text.trim()
+                storeType 'PKCS12'
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (hasReleaseSigning) signingConfig signingConfigs.release
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+}
+
+// Rebuild the bundled React UI before Android asset merging.
+tasks.register("buildFrontend", Exec) {
+    workingDir rootProject.projectDir
+    commandLine "npm", "run", "build:web"
+}
+tasks.named("preBuild").configure { dependsOn "buildFrontend" }
+
+dependencies { implementation fileTree(dir: "libs", include: ["*.jar"]) }

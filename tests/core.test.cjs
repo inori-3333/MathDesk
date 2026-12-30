@@ -1,0 +1,7 @@
+const assert=require('node:assert/strict');const C=require('../app/src/main/assets/core.js');const qs=require('./fixtures/seed-legacy.json');
+assert.equal(qs.length,30);assert.equal(new Set(qs.map(q=>q.id)).size,30);qs.forEach(q=>C.validate(q));
+assert.equal(C.filter(qs,{kind:'高考真题'}).length,0);assert.equal(C.filter(qs,{region:'房山',exam:'一模'}).length,10);assert.deepEqual(C.filter(qs,{query:'等比数列'}).map(q=>q.id),qs.filter(q=>q.tags.includes('等比数列')).map(q=>q.id));assert.equal(C.filter(qs,{status:'已确认'}).length,29);
+for(let i=0;i<100;i++){let a=C.sample(qs,15);assert.equal(new Set(a.map(q=>q.id)).size,15)}assert.throws(()=>C.sample(qs,31));assert.throws(()=>C.sample(qs,0));assert.throws(()=>C.sample(qs,1.5));assert.equal(C.sample(qs,29,[qs[0].id]).length,29);
+let copied=C.snapshot(qs);copied[0].stem='changed';assert.notEqual(qs[0].stem,'changed');let s=C.stats(qs);assert.equal(s.confirmed,29);assert.equal(s.rows.find(([tag])=>tag==='集合')[1],3);
+assert.equal(C.filter([{...qs[0],deleted:true}],{}).length,0);assert.throws(()=>C.validate({stem:'',images:[]}));assert.deepEqual(C.tags('函数，函数,导数'),['函数','导数']);assert.throws(()=>C.aiParse('{"answer":"x"}'));assert.equal(C.aiParse('```json\n{"knowledge":[]}\n```').knowledge.length,0);
+console.log('PASS: seed, filtering, 100 random sampling runs, exclusions, snapshot isolation, statistics denominator, recycle filter, validation, AI schema');

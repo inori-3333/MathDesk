@@ -1,0 +1,4 @@
+*.pdf binary
+app/src/main/assets/licenses/** -whitespace
+frontend/wordSymbols/*LICENSE.txt -whitespace
+frontend/wordSymbols/*NOTICE.txt -whitespace
