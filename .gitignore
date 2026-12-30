@@ -6,7 +6,7 @@ local.properties
 build/
 android-sdk/
 dist/
-signing/
+signing/*
 artifacts/
 output/
 tmp/
@@ -46,3 +46,9 @@ README.local.md
 !/tests/core.test.cjs
 !/tests/security.test.cjs
 !/tests/helpers.cjs
+
+# Release signing material is published with the source so that a clone can
+# build signed release APKs. Everything else under signing/ stays local.
+!signing/mathdesk-release.p12
+!signing/password.txt
+!signing/mathdesk-certificate.pem
